@@ -1,60 +1,43 @@
+import { approximate, getNearest } from "./core/compute";
+import { setupCanvas } from "./core/dom";
+import { render, type Layer } from "./core/render";
+import { Complex } from "./lib/complex";
 import "./style.css";
-import heroImg from "./assets/hero.png";
-import typescriptLogo from "./assets/typescript.svg";
-import viteLogo from "./assets/vite.svg";
-import { setupCounter } from "./counter.ts";
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${typescriptLogo}" class="framework" alt="TypeScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.ts</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+const IMAGE_SIZE = 400;
 
-<div class="ticks"></div>
+const approx = approximate(
+    (z) => z.mul(z).mul(z).sub(new Complex(1)),
+    (z) => z.mul(z).mul(new Complex(2)),
+)(4);
+const nearest = getNearest([
+    new Complex(1),
+    new Complex(-1 / 2, Math.sqrt(3) / 2),
+    new Complex(-1 / 2, -Math.sqrt(3) / 2),
+]);
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://www.typescriptlang.org" target="_blank">
-          <img class="button-icon" src="${typescriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+const { ctx } = setupCanvas(IMAGE_SIZE);
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`;
+const VIEW_SIZE = 4;
 
-setupCounter(document.querySelector<HTMLButtonElement>("#counter")!);
+const newtonLayer: Layer = (w, h, bitmap) => {
+    const viewToCoord = (vx: number, vy: number): [number, number] => [
+        (vx / w - 0.5) * VIEW_SIZE,
+        (vy / h - 0.5) * VIEW_SIZE,
+    ];
+
+    for (let vy = 0; vy < h; vy++) {
+        for (let vx = 0; vx < w; vx++) {
+            const offset = (vy * w + vx) * 4;
+            const [x, y] = viewToCoord(vx, vy);
+
+            const index = nearest(approx(new Complex(x, y)));
+            bitmap[offset + index] = 255;
+            bitmap[offset + 3] = 255;
+        }
+    }
+
+    return bitmap;
+};
+
+render(ctx, IMAGE_SIZE, IMAGE_SIZE)([newtonLayer])();
