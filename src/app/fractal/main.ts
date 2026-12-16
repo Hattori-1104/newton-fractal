@@ -2,13 +2,14 @@ import { CanvasPresenter } from "#engine/canvas-presenter";
 import { Layer } from "#engine/layer";
 import { Renderer } from "#engine/renderer";
 import { Surface } from "#engine/surface";
+import * as Performance from "#lib/performance";
 import { Complex } from "./complex";
 import { approximate, getNearest } from "./compute";
 
 const presenter = new CanvasPresenter(document.getElementById("canvas") as HTMLCanvasElement);
 
 const VIEW_SIZE = 4;
-const RENDER_SIZE = 200;
+const RENDER_SIZE = 100;
 
 const renderer = new Renderer(presenter, RENDER_SIZE, RENDER_SIZE);
 
@@ -22,12 +23,14 @@ const viewToCoord = (vx: number, vy: number): [number, number] => [
 const approx = approximate(
     (z) => z.mul(z).mul(z).sub(new Complex(1)),
     (z) => z.mul(z).mul(new Complex(2)),
-)(4);
+)(10);
 const nearest = getNearest([
     new Complex(1),
     new Complex(-1 / 2, Math.sqrt(3) / 2),
     new Complex(-1 / 2, -Math.sqrt(3) / 2),
 ]);
+
+Performance.start("compute");
 
 for (let vy = 0; vy < RENDER_SIZE; vy++) {
     for (let vx = 0; vx < RENDER_SIZE; vx++) {
@@ -39,6 +42,12 @@ for (let vy = 0; vy < RENDER_SIZE; vy++) {
     }
 }
 
+Performance.stop("compute");
+
 const fractalLayer = new Layer(fractalSurface, 0, 0);
 
+Performance.start("render");
+
 renderer.render([fractalLayer]);
+
+Performance.stop("render");
