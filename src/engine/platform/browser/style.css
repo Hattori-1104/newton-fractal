@@ -1,0 +1,9 @@
+canvas {
+	display: block;
+	width: 800px;
+	height: auto;
+	padding: 0;
+	border: 0;
+	image-rendering: pixelated;
+	background-color: magenta;
+}

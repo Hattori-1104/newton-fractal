@@ -1,22 +1,21 @@
 import { composite, Layer } from "#engine/core/layer"
 import type { Presenter } from "#engine/core/presenter"
 import { Surface } from "#engine/core/surface"
+import type { Viewport } from "#engine/core/viewport"
 import type { CanvasPresenter } from "#engine/platform/browser/canvas-presenter"
 
 export class Renderer {
 	private readonly presenter: Presenter
 	private frameBuffer: Surface
 
-	readonly width: number
-	readonly height: number
+	readonly viewport: Viewport
 
-	constructor(presenter: CanvasPresenter, width: number, height: number) {
+	constructor(viewport: Viewport, presenter: CanvasPresenter) {
 		this.presenter = presenter
 
-		this.width = width
-		this.height = height
+		this.viewport = viewport
 
-		this.frameBuffer = new Surface(this.width, this.height)
+		this.frameBuffer = new Surface(this.viewport.width, this.viewport.height)
 	}
 
 	render(layers: readonly Layer[]): void {

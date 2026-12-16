@@ -1,5 +1,6 @@
 import type { Presenter } from "#engine/core/presenter"
 import type { Surface } from "#engine/core/surface"
+import "./style.css"
 
 export class CanvasPresenter implements Presenter {
 	private readonly ctx: CanvasRenderingContext2D
@@ -7,7 +8,6 @@ export class CanvasPresenter implements Presenter {
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas
-		this.canvas.style.imageRendering = "pixelated"
 
 		const ctx = canvas.getContext("2d")
 		if (!ctx) throw new Error("キャンバスコンテキストがありません")
