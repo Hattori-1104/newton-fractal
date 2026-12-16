@@ -1,7 +1,7 @@
-import { CanvasPresenter } from "#engine/canvas-presenter";
-import { Layer } from "#engine/layer";
-import { Renderer } from "#engine/renderer";
-import { Surface } from "#engine/surface";
+import { CanvasPresenter } from "#engine/platform/browser/canvas-presenter";
+import { Layer } from "#engine/core/layer";
+import { Renderer } from "#engine/core/renderer";
+import { Surface } from "#engine/core/surface";
 
 const presenter = new CanvasPresenter(document.getElementById("canvas") as HTMLCanvasElement);
 const renderer = new Renderer(presenter, 40, 40);

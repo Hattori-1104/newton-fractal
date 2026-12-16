@@ -1,4 +1,4 @@
-import { blend, type Surface } from "#engine/surface";
+import { blend, type Surface } from "#engine/core/surface";
 
 export class Layer {
     readonly surface: Surface;

@@ -1,10 +1,10 @@
-import { composite, Layer } from "#engine/layer";
-import { Surface } from "#engine/surface";
-import "./style.css";
-import type { CanvasPresenter } from "./canvas-presenter";
+import { composite, Layer } from "#engine/core/layer";
+import { Surface } from "#engine/core/surface";
+import type { CanvasPresenter } from "#engine/platform/browser/canvas-presenter";
+import type { Presenter } from "#engine/core/presenter";
 
 export class Renderer {
-    private readonly presenter: CanvasPresenter;
+    private readonly presenter: Presenter;
     private frameBuffer: Surface;
 
     readonly width: number;
