@@ -1,3 +1,5 @@
+import { InputManager } from "#engine/core/input/manager"
+import { PointerState } from "#engine/core/input/pointer"
 import { Layer } from "#engine/core/layer"
 import { GraphicsContext } from "#engine/core/rasterizer"
 import { Renderer } from "#engine/core/renderer"
@@ -5,11 +7,13 @@ import { Surface } from "#engine/core/surface"
 import type { Viewport } from "#engine/core/viewport"
 import { Color } from "#engine/lib/color"
 import { CanvasPresenter } from "#engine/platform/browser/canvas-presenter"
-import * as Performance from "#lib/performance"
+import { BrowserInput } from "#engine/platform/browser/input-event"
 import { createFractalLayer } from "./layers/fractal"
 import * as models from "./models"
 
-const presenter = new CanvasPresenter(document.getElementById("canvas") as HTMLCanvasElement)
+const canvas = document.getElementById("canvas") as HTMLCanvasElement
+
+const presenter = new CanvasPresenter(canvas)
 
 export const viewport: Viewport = {
 	width: 800,
@@ -18,17 +22,47 @@ export const viewport: Viewport = {
 
 const renderer = new Renderer(viewport, presenter)
 
-Performance.start("fractal")
-const fractalLayer = createFractalLayer(models.Z3, 10)
-Performance.stop("fractal")
+const fractalLayer = createFractalLayer(models.Z3, 5)
 
-Performance.start("rect")
-const testSurface = new Surface(100, 100)
-const graphics = new GraphicsContext(testSurface)
-graphics.fillRect({ x: 10, y: 20, width: 60, height: 40 }, Color.CYAN)
-graphics.strokeRect({ x: 10, y: 20, width: 60, height: 30 }, 2, Color.RED)
-console.log(testSurface)
-const testLayer = new Layer(testSurface, 0, 0, { zIndex: 1, opacity: 1 })
-Performance.stop("rect")
+const input = new InputManager()
+new BrowserInput(input, canvas)
 
-renderer.render([fractalLayer, testLayer])
+// let previousTime = performance.now()
+
+function frame(_time: number) {
+	// const _deltaTime = (time - previousTime) / 1000
+	// previousTime = time
+
+	input.beginFrame()
+
+	const testSurface = new Surface(800, 600)
+	const graphics = new GraphicsContext(testSurface)
+	if (input.pointer.isDown(PointerState.LEFT)) {
+		graphics.fillRect(
+			{
+				x: Math.floor(input.pointer.position.x),
+				y: Math.floor(input.pointer.position.y),
+				width: 50,
+				height: 50,
+			},
+			Color.CYAN,
+		)
+		graphics.strokeRect(
+			{
+				x: Math.floor(input.pointer.position.x),
+				y: Math.floor(input.pointer.position.y),
+				width: 50,
+				height: 50,
+			},
+			2,
+			Color.RED,
+		)
+	}
+
+	const testLayer = new Layer(testSurface, 0, 0, { zIndex: 1, opacity: 1 })
+	renderer.render([fractalLayer, testLayer])
+
+	requestAnimationFrame(frame)
+}
+
+requestAnimationFrame(frame)

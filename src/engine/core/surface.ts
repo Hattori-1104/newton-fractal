@@ -41,7 +41,6 @@ export function blend(target: Surface, source: Surface, x: number, y: number, op
 		{ x, y, width: source.width, height: source.height },
 	)
 	if (!intersection) return
-	console.log(intersection)
 
 	for (let dy = 0; dy < intersection.height; dy++) {
 		for (let dx = 0; dx < intersection.width; dx++) {

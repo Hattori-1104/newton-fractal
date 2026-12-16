@@ -6,4 +6,5 @@ canvas {
 	border: 0;
 	image-rendering: pixelated;
 	background-color: magenta;
+	outline: none;
 }
