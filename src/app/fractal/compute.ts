@@ -1,12 +1,12 @@
-import type { Complex } from "../lib/complex";
-
-export type ComputePreset = {
-    f: Complex;
-    df: Complex;
-    solutions: readonly Complex[];
-};
+import type { Complex } from "#app/fractal/complex";
 
 export type ComplexFunction = (z: Complex) => Complex;
+
+export type ComputePreset = {
+    f: ComplexFunction;
+    df: ComplexFunction;
+    solutions: readonly Complex[];
+};
 
 export const approximate = (f: ComplexFunction, df: ComplexFunction) => {
     const recurrence = (z: Complex) => z.sub(f(z).div(df(z)));

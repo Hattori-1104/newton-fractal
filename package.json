@@ -3,6 +3,11 @@
     "version": "0.0.0",
     "private": true,
     "type": "module",
+    "imports": {
+        "#engine/*": "./src/engine/*.ts",
+        "#lib/*": "./src/lib/*.ts",
+        "#app/*": "./src/app/*.ts"
+    },
     "scripts": {
         "dev": "vp dev",
         "build": "tsc && vp build",
