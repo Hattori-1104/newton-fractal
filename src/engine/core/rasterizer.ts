@@ -24,4 +24,28 @@ export class GraphicsContext {
 			}
 		}
 	}
+
+	strokeRect(rect: Rect, strokeWidth: number, color: Color) {
+		const intersection = intersectRect(rect, {
+			x: 0,
+			y: 0,
+			width: this.surface.width,
+			height: this.surface.height,
+		})
+
+		if (!intersection) return
+
+		for (let y = 0; y < intersection.height; y++) {
+			for (let x = 0; x < intersection.width; x++) {
+				if (
+					y < strokeWidth ||
+					y >= rect.height - strokeWidth ||
+					x < strokeWidth ||
+					x >= rect.width - strokeWidth
+				) {
+					this.surface.putPixel(x + intersection.x, y + intersection.y, color)
+				}
+			}
+		}
+	}
 }
