@@ -1,25 +1,28 @@
 {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "[typescript]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode",
-        "editor.tabSize": 4,
-        "editor.codeActionsOnSave": {
-            "source.fixAll.oxc": "explicit",
-            "source.removeUnusedImports": "explicit",
-            "source.organizeImports": "explicit"
-        }
-    },
-    "[json][jsonc]": {
-        "editor.tabSize": 4
-    },
-    "[html]": {
-        "editor.tabSize": 4
-    },
-    "oxc.disableNestedConfig": true,
-    "oxc.fmt.disableNestedConfig": true,
-    "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file",
-    "editor.codeActionsOnSave": {
-        "source.fixAll.oxc": "explicit"
-    }
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"[typescript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode",
+		"editor.tabSize": 2,
+		"editor.indentSize": "tabSize",
+		"editor.codeActionsOnSave": {
+			"source.fixAll.oxc": "explicit",
+			"source.removeUnusedImports": "explicit",
+			"source.organizeImports": "explicit"
+		}
+	},
+	"[json][jsonc]": {
+		"editor.tabSize": 2,
+		"editor.indentSize": "tabSize"
+	},
+	"[html]": {
+		"editor.tabSize": 2,
+		"editor.indentSize": "tabSize"
+	},
+	"oxc.disableNestedConfig": true,
+	"oxc.fmt.disableNestedConfig": true,
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"editor.codeActionsOnSave": {
+		"source.fixAll.oxc": "explicit"
+	}
 }

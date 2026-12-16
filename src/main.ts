@@ -1,1 +1,1 @@
-import "./app/fractal/main";
+import "./app/fractal/main"

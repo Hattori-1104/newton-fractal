@@ -1,26 +1,26 @@
-import { composite, Layer } from "#engine/core/layer";
-import { Surface } from "#engine/core/surface";
-import type { CanvasPresenter } from "#engine/platform/browser/canvas-presenter";
-import type { Presenter } from "#engine/core/presenter";
+import { composite, Layer } from "#engine/core/layer"
+import type { Presenter } from "#engine/core/presenter"
+import { Surface } from "#engine/core/surface"
+import type { CanvasPresenter } from "#engine/platform/browser/canvas-presenter"
 
 export class Renderer {
-    private readonly presenter: Presenter;
-    private frameBuffer: Surface;
+	private readonly presenter: Presenter
+	private frameBuffer: Surface
 
-    readonly width: number;
-    readonly height: number;
+	readonly width: number
+	readonly height: number
 
-    constructor(presenter: CanvasPresenter, width: number, height: number) {
-        this.presenter = presenter;
+	constructor(presenter: CanvasPresenter, width: number, height: number) {
+		this.presenter = presenter
 
-        this.width = width;
-        this.height = height;
+		this.width = width
+		this.height = height
 
-        this.frameBuffer = new Surface(this.width, this.height);
-    }
+		this.frameBuffer = new Surface(this.width, this.height)
+	}
 
-    render(layers: readonly Layer[]): void {
-        composite(this.frameBuffer, layers);
-        this.presenter.present(this.frameBuffer);
-    }
+	render(layers: readonly Layer[]): void {
+		composite(this.frameBuffer, layers)
+		this.presenter.present(this.frameBuffer)
+	}
 }
