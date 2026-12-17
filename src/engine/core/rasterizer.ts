@@ -2,49 +2,51 @@ import type { Color } from "#engine/lib/color"
 import { intersectRect, type Rect } from "#engine/lib/rect"
 import type { Surface } from "./surface"
 
-export class GraphicsContext {
-	readonly surface: Surface
-	constructor(surface: Surface) {
-		this.surface = surface
-	}
+function getDrawRegion(surface: Surface, rect: Rect, clip?: Rect): Rect | null {
+	const region = intersectRect(rect, surface.bounds)
 
-	fillRect(rect: Rect, color: Color) {
-		const intersection = intersectRect(rect, {
-			x: 0,
-			y: 0,
-			width: this.surface.width,
-			height: this.surface.height,
-		})
+	if (!region) return null
 
-		if (!intersection) return
+	return clip ? intersectRect(region, clip) : region
+}
 
-		for (let y = intersection.y; y < intersection.y + intersection.height; y++) {
-			for (let x = intersection.x; x < intersection.x + intersection.width; x++) {
-				this.surface.putPixel(x, y, color)
-			}
+export function fillRect(surface: Surface, rect: Rect, color: Color, clip?: Rect): void {
+	const region = getDrawRegion(surface, rect, clip)
+
+	if (!region) return
+
+	for (let y = region.y; y < region.y + region.height; y++) {
+		for (let x = region.x; x < region.x + region.width; x++) {
+			surface.putPixel(x, y, color)
 		}
 	}
+}
 
-	strokeRect(rect: Rect, strokeWidth: number, color: Color) {
-		const intersection = intersectRect(rect, {
-			x: 0,
-			y: 0,
-			width: this.surface.width,
-			height: this.surface.height,
-		})
+export function strokeRect(
+	surface: Surface,
+	rect: Rect,
+	strokeWidth: number,
+	color: Color,
+	clip?: Rect,
+): void {
+	if (strokeWidth <= 0) return
 
-		if (!intersection) return
+	const region = getDrawRegion(surface, rect, clip)
 
-		for (let y = 0; y < intersection.height; y++) {
-			for (let x = 0; x < intersection.width; x++) {
-				if (
-					y < strokeWidth ||
-					y >= rect.height - strokeWidth ||
-					x < strokeWidth ||
-					x >= rect.width - strokeWidth
-				) {
-					this.surface.putPixel(x + intersection.x, y + intersection.y, color)
-				}
+	if (!region) return
+
+	for (let y = region.y; y < region.y + region.height; y++) {
+		for (let x = region.x; x < region.x + region.width; x++) {
+			const localX = x - rect.x
+			const localY = y - rect.y
+
+			if (
+				localY < strokeWidth ||
+				localY >= rect.height - strokeWidth ||
+				localX < strokeWidth ||
+				localX >= rect.width - strokeWidth
+			) {
+				surface.putPixel(x, y, color)
 			}
 		}
 	}

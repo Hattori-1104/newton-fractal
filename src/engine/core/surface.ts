@@ -1,5 +1,5 @@
 import { Color } from "#engine/lib/color"
-import { intersectRect } from "#engine/lib/rect"
+import { intersectRect, type Rect } from "#engine/lib/rect"
 
 export class Surface {
 	public readonly pixels: Uint8ClampedArray<ArrayBuffer>
@@ -13,6 +13,15 @@ export class Surface {
 	}
 	clear() {
 		this.pixels.fill(0)
+	}
+
+	get bounds(): Rect {
+		return {
+			x: 0,
+			y: 0,
+			width: this.width,
+			height: this.height,
+		}
 	}
 
 	putPixel(x: number, y: number, color: Color): void {

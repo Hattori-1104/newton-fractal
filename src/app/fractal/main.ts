@@ -1,9 +1,11 @@
+import { GraphicsContext } from "#engine/core/graphics"
 import { InputManager } from "#engine/core/input/manager"
 import { PointerState } from "#engine/core/input/pointer"
 import { Layer } from "#engine/core/layer"
-import { GraphicsContext } from "#engine/core/rasterizer"
 import { Renderer } from "#engine/core/renderer"
 import { Surface } from "#engine/core/surface"
+import { UIContext } from "#engine/core/ui/context"
+import { Panel } from "#engine/core/ui/elements/panel"
 import type { Viewport } from "#engine/core/viewport"
 import { Color } from "#engine/lib/color"
 import { CanvasPresenter } from "#engine/platform/browser/canvas-presenter"
@@ -59,8 +61,21 @@ function frame(_time: number) {
 		)
 	}
 
+	const ui = new UIContext({ width: 200, height: 100 })
+
+	const panel = new Panel()
+	panel.x = 10
+	panel.y = 10
+	panel.width = 180
+	panel.height = 80
+	panel.backgroundColor = Color.fromHex("#00000088")
+
+	ui.root.appendChild(panel)
+
+	ui.render()
+
 	const testLayer = new Layer(testSurface, 0, 0, { zIndex: 1, opacity: 1 })
-	renderer.render([fractalLayer, testLayer])
+	renderer.render([fractalLayer, testLayer, ui.layer])
 
 	requestAnimationFrame(frame)
 }
