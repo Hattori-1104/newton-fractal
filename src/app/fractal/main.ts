@@ -29,11 +29,32 @@ const fractalLayer = createFractalLayer(models.Z3, 5)
 const input = new InputManager()
 new BrowserInput(input, canvas)
 
-// let previousTime = performance.now()
+const ui = new UIContext({ width: 200, height: 100 })
 
-function frame(_time: number) {
-	// const _deltaTime = (time - previousTime) / 1000
-	// previousTime = time
+const panel1 = new Panel()
+panel1.x = 10
+panel1.y = 10
+panel1.width = 180
+panel1.height = 80
+panel1.backgroundColor = Color.fromHex("#00000088")
+
+const panel2 = new Panel()
+panel2.x = 20
+panel2.y = 20
+panel2.width = 100
+panel2.height = 40
+
+panel1.appendChild(panel2)
+
+ui.root.appendChild(panel1)
+
+ui.render()
+
+let previousTime = performance.now()
+function frame(time: number) {
+	const _deltaTime = (time - previousTime) / 1000
+	previousTime = time
+	console.log(_deltaTime)
 
 	input.beginFrame()
 
@@ -60,19 +81,6 @@ function frame(_time: number) {
 			Color.RED,
 		)
 	}
-
-	const ui = new UIContext({ width: 200, height: 100 })
-
-	const panel = new Panel()
-	panel.x = 10
-	panel.y = 10
-	panel.width = 180
-	panel.height = 80
-	panel.backgroundColor = Color.fromHex("#00000088")
-
-	ui.root.appendChild(panel)
-
-	ui.render()
 
 	const testLayer = new Layer(testSurface, 0, 0, { zIndex: 1, opacity: 1 })
 	renderer.render([fractalLayer, testLayer, ui.layer])
