@@ -1,6 +1,7 @@
 import type { Point } from "#engine/lib/point"
 import type { Rect } from "#engine/lib/rect"
 import type { GraphicsContext } from "../graphics"
+import type { UIPointerEvent } from "./events"
 
 export abstract class UIElement {
 	private _parent: UIElement | null = null
@@ -41,7 +42,10 @@ export abstract class UIElement {
 	}
 
 	appendChild(child: UIElement): void {
-		for (let node: UIElement | null = this; node !== null; node = node.parent) {
+		if (this === child) {
+			throw new Error("自分自身を子にできません")
+		}
+		for (let node: UIElement | null = this.parent; node !== null; node = node.parent) {
 			if (node === child) {
 				throw new Error("UIが循環しています")
 			}
@@ -59,8 +63,6 @@ export abstract class UIElement {
 		this._children.splice(index, 1)
 		child._parent = null
 	}
-
-	abstract paint(graphics: GraphicsContext): void
 
 	get globalPosition(): Point {
 		if (!this.parent) {
@@ -82,4 +84,8 @@ export abstract class UIElement {
 			height: this.height,
 		}
 	}
+
+	abstract paint(graphics: GraphicsContext): void
+
+	handleEvent(_event: UIPointerEvent): void {}
 }

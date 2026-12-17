@@ -4,13 +4,12 @@ import { PointerState } from "#engine/core/input/pointer"
 import { Layer } from "#engine/core/layer"
 import { Renderer } from "#engine/core/renderer"
 import { Surface } from "#engine/core/surface"
-import { UIContext } from "#engine/core/ui/context"
-import { Panel } from "#engine/core/ui/elements/panel"
 import type { Viewport } from "#engine/core/viewport"
 import { Color } from "#engine/lib/color"
 import { CanvasPresenter } from "#engine/platform/browser/canvas-presenter"
 import { BrowserInput } from "#engine/platform/browser/input-event"
 import { createFractalLayer } from "./layers/fractal"
+import { createUI } from "./layers/ui"
 import * as models from "./models"
 
 const canvas = document.getElementById("canvas") as HTMLCanvasElement
@@ -29,27 +28,7 @@ const fractalLayer = createFractalLayer(models.Z3, 5)
 const input = new InputManager()
 new BrowserInput(input, canvas)
 
-const ui = new UIContext({ width: 200, height: 100 })
-
-const panel1 = new Panel()
-panel1.x = 10
-panel1.y = 10
-panel1.width = 180
-panel1.height = 80
-panel1.backgroundColor = Color.fromHex("#00000088")
-
-const panel2 = new Panel()
-panel2.x = 20
-panel2.y = 20
-panel2.width = 100
-panel2.height = 40
-
-panel1.appendChild(panel2)
-
-ui.root.appendChild(panel1)
-
-ui.render()
-
+const ui = createUI()
 let previousTime = performance.now()
 function frame(time: number) {
 	const _deltaTime = (time - previousTime) / 1000
@@ -57,6 +36,9 @@ function frame(time: number) {
 	console.log(_deltaTime)
 
 	input.beginFrame()
+
+	ui.processEvents(input.events)
+	ui.render()
 
 	const testSurface = new Surface(800, 600)
 	const graphics = new GraphicsContext(testSurface)
