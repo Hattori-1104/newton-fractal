@@ -1,7 +1,6 @@
 import { GraphicsContext } from "#engine/core/graphics"
 import { InputManager } from "#engine/core/input/manager"
 import { PointerState } from "#engine/core/input/pointer"
-import { Layer } from "#engine/core/layer"
 import { Renderer } from "#engine/core/renderer"
 import { Surface } from "#engine/core/surface"
 import type { Viewport } from "#engine/core/viewport"
@@ -10,7 +9,6 @@ import { CanvasPresenter } from "#engine/platform/browser/canvas-presenter"
 import { BrowserInput } from "#engine/platform/browser/input-event"
 import { createFractalLayer } from "./layers/fractal"
 import { createUI } from "./layers/ui"
-import * as models from "./models"
 
 const canvas = document.getElementById("canvas") as HTMLCanvasElement
 
@@ -23,17 +21,18 @@ export const viewport: Viewport = {
 
 const renderer = new Renderer(viewport, presenter)
 
-const fractalLayer = createFractalLayer(models.Z3, 5)
+// const fractalLayer = createFractalLayer(models.Z3, 5)
+const fractalLayer = createFractalLayer()
 
 const input = new InputManager()
 new BrowserInput(input, canvas)
 
 const ui = createUI()
-let previousTime = performance.now()
-function frame(time: number) {
-	const _deltaTime = (time - previousTime) / 1000
-	previousTime = time
-	console.log(_deltaTime)
+// let previousTime = performance.now()
+function frame(_time: number) {
+	// const _deltaTime = (time - previousTime) / 1000
+	// previousTime = time
+	// console.log(_deltaTime)
 
 	input.beginFrame()
 
@@ -64,8 +63,9 @@ function frame(time: number) {
 		)
 	}
 
-	const testLayer = new Layer(testSurface, 0, 0, { zIndex: 1, opacity: 1 })
-	renderer.render([fractalLayer, testLayer, ui.layer])
+	// const _testLayer = new Layer(testSurface, 0, 0, { zIndex: 1, opacity: 1 })
+	// renderer.render([fractalLayer, testLayer, ui.layer])
+	renderer.render([fractalLayer])
 
 	requestAnimationFrame(frame)
 }
